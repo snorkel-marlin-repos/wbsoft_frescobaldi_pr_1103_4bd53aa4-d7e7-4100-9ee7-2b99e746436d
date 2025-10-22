@@ -93,6 +93,7 @@ class Job(object):
         title="",
         input="",
         output="",
+        priority=1,
         decode_errors='strict',
         encoding='latin1'):
         self.command = command if type(command) == list else [command]
@@ -105,6 +106,7 @@ class Job(object):
         self.success = None
         self.error = None
         self._title = ""
+        self._priority = priority
         self._aborted = False
         self._process = None
         self._history = []
@@ -178,6 +180,12 @@ class Job(object):
         old, self._title = self._title, title
         if title != old:
             self.title_changed(title)
+
+    def priority(self):
+        return self._priority
+
+    def set_priority(self, value):
+        self._priority = value
 
     def start(self):
         """Starts the process."""
